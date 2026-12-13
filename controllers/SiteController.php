@@ -34,12 +34,16 @@ class SiteController extends Controller
         return [
             'access' => [
                 'class' => AccessControl::class,
-                'only' => ['logout'],
                 'rules' => [
                     [
                         'actions' => ['logout'],
                         'allow' => true,
                         'roles' => ['@'],
+                    ],
+                    [
+                        'actions' => ['login', 'index', 'contact', 'about', 'error', 'captcha'],
+                        'allow' => true,
+                        'roles' => ['@', '?'],
                     ],
                 ],
             ],
