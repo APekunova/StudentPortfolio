@@ -7,6 +7,11 @@ use yii\helpers\Html;
 ?>
 
 <h1> Панель администратора </h1>
+<p>
+    <a href="<?= \yii\helpers\Url::to(['create']) ?>" class="btn btn-success">
+        Создать пользователя
+    </a>
+</p>
 <h2> Пользователи системы: </h2>
 <table class="table">
     <thead>
