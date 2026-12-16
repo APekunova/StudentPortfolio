@@ -9,8 +9,10 @@ use yii\filters\AccessControl;
 use yii\web\Controller;
 use app\models\User;
 use app\models\PortfolioItem;
+use app\models\PortfolioCategory;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
+use yii\db\Query;
 
 class TeacherController extends Controller
 {
@@ -78,5 +80,43 @@ class TeacherController extends Controller
             $item->file_name,
             ['inline' => true]
         );
+    }
+
+    public function actionStatistics(): string
+    {
+        $statistics = (new Query())
+            ->select([
+                'id' => 'portfolio_category.id',
+                'category' => 'portfolio_category.name',
+                'total' => 'COUNT(portfolio_item.id)'])
+            ->from('portfolio_category')
+            ->innerJoin('portfolio_item', 'portfolio_item.category_id = portfolio_category.id')
+            ->groupBy('portfolio_category.id')
+            ->all();
+
+        return $this->render('statistics', ['statistics' => $statistics]);
+    }
+
+    public function actionStatisticsCategory(int $id): string
+    {
+        $category = PortfolioCategory::findOne($id);
+
+        if (!$category)
+        {
+            throw new NotFoundHttpException('Категория не найдена.');
+        }
+        $items = (new Query())
+            ->select([
+                'id' => 'portfolio_item.id',
+                'title' => 'portfolio_item.title',
+                'description' => 'portfolio_item.description',
+                'full_name' => 'user.full_name',
+                'student_book' => 'user.student_book'])
+            ->from('portfolio_item')
+            ->innerJoin('user', 'portfolio_item.user_id = user.id')
+            ->where(['portfolio_item.category_id' => $id])
+            ->all();
+
+        return $this->render('statisticsCategory', ['category' => $category, 'items' => $items]);
     }
 }
