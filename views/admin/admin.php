@@ -17,3 +17,8 @@ use yii\helpers\Html;
     <?php echo Html::a('Управление материалами студентов', ['/admin-portfolio/index'],
         ['class' => 'btn btn-primary']); ?>
 </p>
+
+<p>
+    <?php echo Html::a('Управление категориями', ['/admin-category/index'],
+        ['class' => 'btn btn-primary']); ?>
+</p>

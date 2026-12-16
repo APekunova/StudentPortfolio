@@ -11,4 +11,13 @@ class PortfolioCategory extends ActiveRecord
     {
         return '{{%portfolio_category}}';
     }
+
+    public function rules(): array
+    {
+        return [[['name'], 'required'],
+            ['name', 'string', 'max' => 100],
+            ['name', 'unique'],
+            ['description', 'string'],
+        ];
+    }
 }
