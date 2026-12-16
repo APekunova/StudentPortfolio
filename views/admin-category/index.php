@@ -8,6 +8,10 @@ use yii\helpers\Html;
 
 <h1> Управление категориями портфолио </h1>
 
+<p>
+    <?= Html::a('Добавить категорию', ['create'], ['class' => 'btn btn-success']); ?>
+</p>
+
 <?php if (empty($categories)): ?>
     <p>Пока нет категорий.</p>
 <?php else: ?>
