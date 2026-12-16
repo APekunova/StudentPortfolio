@@ -14,14 +14,21 @@ use yii\widgets\ActiveForm;
 <?php
 $form = ActiveForm::begin(['options' => ['enctype' => 'multipart/form-data']]);
 
-echo $form->field($model, 'title')->textInput();
-echo $form->field($model, 'description')->textInput();
+echo $form->field($model, 'title')->textInput()->label('Название');
+echo $form->field($model, 'description')->textInput()->label('Описание');
 echo $form->field($model, 'category_id')->dropDownList(
     \yii\helpers\ArrayHelper::map($categories, 'id', 'name'),
-    ['prompt' => 'Выберите категорию']);
-echo $form->field($model, 'file')->fileInput();
+    ['prompt' => 'Выберите категорию'])->label('Категория');
 ?>
+<div>
+    <label for="portfolioitemform-file" class="btn btn-primary">
+        Выбрать файл
+    </label>
 
-<button type="submit" class="btn btn-success">Отправить документ</button>
+    <?php echo $form->field($model, 'file')->fileInput(['style' => 'display: none;'])->
+    label(false); ?>
+</div>
+
+<button type="submit" class="btn btn-success">Сохранить документ</button>
 
 <?php ActiveForm::end();?>

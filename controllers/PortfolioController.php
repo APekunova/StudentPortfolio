@@ -62,7 +62,7 @@ class PortfolioController extends Controller
                     if ($item->save())
                     {
                         Yii::$app->session->setFlash('success', 'Файл добавлен в портфолио.');
-                        return $this->redirect(['create']);
+                        return $this->redirect(['index']);
                     }
                     else
                     {
@@ -76,7 +76,6 @@ class PortfolioController extends Controller
                 }
             }
         }
-
 
         return $this->render('create',
         ['model' => $model,

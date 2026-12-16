@@ -14,6 +14,7 @@ use yii\mail\MailerInterface;
 use yii\web\Controller;
 use yii\web\ErrorAction;
 use yii\web\Response;
+use yii\web\ForbiddenHttpException;
 
 class SiteController extends Controller
 {
@@ -78,10 +79,32 @@ class SiteController extends Controller
      *
      * @return string
      */
-    public function actionIndex(): string
+    public function actionIndex(): Response
+{
+    if (Yii::$app->user->isGuest)
     {
-        return $this->render('index');
+        return $this->redirect(['site/login']);
     }
+
+    $role = Yii::$app->user->identity->getRole();
+
+    if ($role === 'admin')
+    {
+        return $this->redirect(['/admin/index']);
+    }
+
+    if ($role === 'teacher')
+    {
+        return $this->redirect(['/teacher/index']);
+    }
+
+    if ($role === 'student')
+    {
+        return $this->redirect(['/portfolio/index']);
+    }
+
+    throw new ForbiddenHttpException('Неизвестная роль пользователя.');
+}
 
     /**
      * Login action.

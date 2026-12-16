@@ -8,6 +8,10 @@ use yii\helpers\Html;
 
 <h1> Моё портфолио </h1>
 
+<p>
+    <?= Html::a('Добавить документ в портфолио', ['create'], ['class' => 'btn btn-success']); ?>
+</p>
+
 <?php if (empty($items)): ?>
     <p>В портфолио пока нет материалов.</p>
 <?php else: ?>
